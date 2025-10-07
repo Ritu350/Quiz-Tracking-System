@@ -1,0 +1,96 @@
+package view;
+
+import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.geometry.*;
+
+public class QuizApplication extends Application {
+    private Stage primaryStage;
+    private BorderPane rootLayout;
+    
+    @Override
+    public void start(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+        this.primaryStage.setTitle("Online Quiz Application");
+        
+        initRootLayout();
+        showLoginScreen();
+    }
+    
+    private void initRootLayout() {
+        rootLayout = new BorderPane();
+        Scene scene = new Scene(rootLayout, 800, 600);
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+    
+    private void showLoginScreen() {
+        VBox loginPane = new VBox(20);
+        loginPane.setPadding(new Insets(50));
+        loginPane.setAlignment(Pos.CENTER);
+        
+        Label titleLabel = new Label("Online Quiz Application");
+        titleLabel.setStyle("-fx-font-size: 24px; -fx-font-weight: bold;");
+        
+        TextField usernameField = new TextField();
+        usernameField.setPromptText("Username");
+        usernameField.setMaxWidth(300);
+        
+        PasswordField passwordField = new PasswordField();
+        passwordField.setPromptText("Password");
+        passwordField.setMaxWidth(300);
+        
+        Button loginButton = new Button("Login");
+        Button registerButton = new Button("Register");
+        
+        HBox buttonBox = new HBox(10, loginButton, registerButton);
+        buttonBox.setAlignment(Pos.CENTER);
+        
+        loginPane.getChildren().addAll(titleLabel, usernameField, passwordField, buttonBox);
+        rootLayout.setCenter(loginPane);
+        
+        // Add event handlers
+        loginButton.setOnAction(e -> handleLogin(usernameField.getText(), passwordField.getText()));
+        registerButton.setOnAction(e -> showRegistrationScreen());
+    }
+    
+    private void handleLogin(String username, String password) {
+        // Implement login logic
+        showDashboard();
+    }
+    
+    private void showRegistrationScreen() {
+        // Implement registration screen
+    }
+    
+    private void showDashboard() {
+        VBox dashboard = new VBox(20);
+        dashboard.setPadding(new Insets(20));
+        
+        Label welcomeLabel = new Label("Welcome to Quiz Dashboard");
+        welcomeLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
+        
+        Button takeQuizButton = new Button("Take Quiz");
+        Button viewHistoryButton = new Button("View History");
+        Button leaderboardButton = new Button("Leaderboard");
+        
+        VBox buttonBox = new VBox(10, takeQuizButton, viewHistoryButton, leaderboardButton);
+        buttonBox.setAlignment(Pos.CENTER_LEFT);
+        
+        dashboard.getChildren().addAll(welcomeLabel, buttonBox);
+        rootLayout.setCenter(dashboard);
+        
+        takeQuizButton.setOnAction(e -> showQuizSelection());
+    }
+    
+    private void showQuizSelection() {
+        // Implement quiz selection screen
+    }
+    
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
